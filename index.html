@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Anulom Vilom Guide</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Anulom Vilom home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Anulom Vilom</span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary navigation">
+        <button class="nav-button" data-view-target="landingView" type="button">Home</button>
+        <button class="nav-button requires-account" data-view-target="dashboardView" type="button">Dashboard</button>
+        <button class="nav-button requires-account" data-view-target="practiceView" type="button">Practice</button>
+      </nav>
+
+      <div class="account-chip" id="accountChip" hidden>
+        <span id="activeUserName">Guest</span>
+        <button id="signOutButton" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="landing-view app-view is-active" id="landingView" aria-labelledby="landingTitle">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <span class="eyebrow">Guided alternate nostril breathing</span>
+            <h1 id="landingTitle">Build a calmer daily rhythm.</h1>
+            <p>Create an account on this device, practice with the guided timer, and keep your progress in one quiet dashboard.</p>
+            <div class="hero-actions">
+              <button class="primary" data-view-target="authView" type="button">Create account</button>
+              <button data-view-target="practiceView" type="button">Try practice</button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Practice preview">
+            <div class="hero-orb" aria-hidden="true"></div>
+            <div class="hero-metrics">
+              <div>
+                <span class="label">Today</span>
+                <strong id="landingTodayMinutes">0 min</strong>
+              </div>
+              <div>
+                <span class="label">Streak</span>
+                <strong id="landingStreak">0 days</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-grid" aria-label="Practice features">
+          <article>
+            <span class="feature-icon">01</span>
+            <h2>Register locally</h2>
+            <p>Your account stays in this browser using local storage.</p>
+          </article>
+          <article>
+            <span class="feature-icon">02</span>
+            <h2>Save sessions</h2>
+            <p>Finished practices are saved to your active account.</p>
+          </article>
+          <article>
+            <span class="feature-icon">03</span>
+            <h2>Track progress</h2>
+            <p>See total time, completed cycles, streak, and recent sessions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="auth-view app-view" id="authView" aria-labelledby="authTitle">
+        <div class="auth-card">
+          <div>
+            <span class="eyebrow">Your practice account</span>
+            <h1 id="authTitle">Register or sign in</h1>
+            <p>Use a name and email to save practice history on this device.</p>
+          </div>
+
+          <form class="account-form" id="accountForm">
+            <label>
+              <span>Name</span>
+              <input id="accountName" name="accountName" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              <span>Email</span>
+              <input id="accountEmail" name="accountEmail" type="email" autocomplete="email" required>
+            </label>
+            <label>
+              <span>Goal</span>
+              <input id="dailyGoal" name="dailyGoal" type="number" min="1" max="180" step="1" value="10">
+              <small>minutes per day</small>
+            </label>
+            <p class="form-message" id="accountMessage" role="status"></p>
+            <div class="form-actions">
+              <button class="primary" id="createAccountButton" type="submit">Create account</button>
+              <button id="signInButton" type="button">Sign in</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="dashboard-view app-view" id="dashboardView" aria-labelledby="dashboardTitle">
+        <div class="dashboard-heading">
+          <div>
+            <span class="eyebrow">Dashboard</span>
+            <h1 id="dashboardTitle">Your breathing progress</h1>
+          </div>
+          <button class="primary" data-view-target="practiceView" type="button">Start practice</button>
+        </div>
+
+        <div class="stats-grid" aria-label="Practice progress">
+          <article>
+            <span class="label">Total practice</span>
+            <strong id="totalPractice">0 min</strong>
+          </article>
+          <article>
+            <span class="label">Sessions</span>
+            <strong id="totalSessions">0</strong>
+          </article>
+          <article>
+            <span class="label">Cycles</span>
+            <strong id="totalCycles">0</strong>
+          </article>
+          <article>
+            <span class="label">Current streak</span>
+            <strong id="currentStreak">0 days</strong>
+          </article>
+        </div>
+
+        <div class="dashboard-layout">
+          <section class="progress-panel" aria-labelledby="weeklyTitle">
+            <div class="section-heading">
+              <h2 id="weeklyTitle">Last 7 days</h2>
+              <span id="dailyGoalLabel">Goal: 10 min</span>
+            </div>
+            <div class="weekly-chart" id="weeklyChart" aria-label="Weekly progress chart"></div>
+          </section>
+
+          <section class="history-panel" aria-labelledby="historyTitle">
+            <div class="section-heading">
+              <h2 id="historyTitle">Saved practices</h2>
+              <span id="lastPracticeDate">No sessions yet</span>
+            </div>
+            <div class="session-list" id="sessionList"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="practice-view app-view" id="practiceView" aria-label="Practice screen">
+        <div class="practice-notice" id="practiceNotice">
+          <span>Sign in to save completed sessions to your dashboard.</span>
+          <button data-view-target="authView" type="button">Register</button>
+        </div>
+
+        <div class="app-shell">
+          <section class="practice-panel" aria-label="Practice guide">
+            <div class="status-bar">
+              <div>
+                <span class="label">Elapsed</span>
+                <strong id="elapsedTime">00:00</strong>
+              </div>
+              <div>
+                <span class="label">Cycle</span>
+                <strong id="cycleCount">0</strong>
+              </div>
+              <div>
+                <span class="label">Remaining</span>
+                <strong id="remainingTime">10:00</strong>
+              </div>
+            </div>
+
+            <div class="breath-stage" id="breathStage">
+              <div class="progress-ring" aria-hidden="true">
+                <div class="ring-track"></div>
+                <div class="breath-orb" id="breathOrb"></div>
+              </div>
+              <div class="phase-copy">
+                <p id="nostrilInstruction">Ready</p>
+                <h1 id="phaseName">Anulom Vilom</h1>
+                <div class="countdown" id="phaseCountdown">00</div>
+              </div>
+            </div>
+
+            <div class="session-progress" aria-label="Session progress">
+              <div id="sessionProgressFill"></div>
+            </div>
+
+            <div class="controls">
+              <button class="primary" id="startPauseButton" type="button" aria-label="Start session">
+                <span class="icon-play" aria-hidden="true"></span>
+                <span id="startPauseLabel">Start</span>
+              </button>
+              <button id="resetButton" type="button" aria-label="Reset session">
+                <span class="icon-reset" aria-hidden="true"></span>
+                <span>Reset</span>
+              </button>
+            </div>
+          </section>
+
+          <aside class="settings-panel" aria-label="Session settings">
+            <div class="settings-heading">
+              <h2>Practice Setup</h2>
+              <p>Set the rhythm once, then let the guide keep count.</p>
+            </div>
+
+            <form id="settingsForm">
+              <label>
+                <span>Inhale</span>
+                <input id="inhaleDuration" name="inhaleDuration" type="number" min="1" max="60" step="1" value="4">
+                <small>seconds</small>
+              </label>
+
+              <label>
+                <span>Hold</span>
+                <input id="holdDuration" name="holdDuration" type="number" min="0" max="60" step="1" value="2">
+                <small>seconds</small>
+              </label>
+
+              <label>
+                <span>Exhale</span>
+                <input id="exhaleDuration" name="exhaleDuration" type="number" min="1" max="60" step="1" value="6">
+                <small>seconds</small>
+              </label>
+
+              <label>
+                <span>Session</span>
+                <input id="sessionLength" name="sessionLength" type="number" min="1" max="120" step="1" value="10">
+                <small>minutes</small>
+              </label>
+
+              <div class="toggles" role="group" aria-label="Cue settings">
+                <label class="toggle-row">
+                  <input id="soundEnabled" name="soundEnabled" type="checkbox" checked>
+                  <span>Audio cues</span>
+                </label>
+                <label class="toggle-row">
+                  <input id="voiceEnabled" name="voiceEnabled" type="checkbox">
+                  <span>Spoken phase cues</span>
+                </label>
+                <label class="toggle-row">
+                  <input id="hapticsEnabled" name="hapticsEnabled" type="checkbox" checked>
+                  <span>Haptic cue when available</span>
+                </label>
+              </div>
+            </form>
+
+            <div class="rhythm-summary">
+              <span class="label">One full cycle</span>
+              <strong id="cycleDuration">24 sec</strong>
+              <p id="cyclePattern">Left inhale, hold, right exhale, right inhale, hold, left exhale.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
